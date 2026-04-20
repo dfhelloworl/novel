@@ -1,6 +1,6 @@
 import { Node, mergeAttributes } from "@tiptap/core";
 import { NodeViewContent, NodeViewWrapper, ReactNodeViewRenderer, type ReactNodeViewRendererOptions } from "@tiptap/react";
-import { Info, CheckCircle, AlertTriangle, XCircle } from "lucide-react";
+import { Info, CheckCircle, AlertTriangle, XCircle, type LucideIcon } from "lucide-react";
 import React from "react";
 
 export type CalloutType = "info" | "success" | "warning" | "error";
@@ -19,30 +19,41 @@ declare module "@tiptap/core" {
   }
 }
 
-const CalloutComponent = ({ node, updateAttributes, selected }: { node: Partial<ReactNodeViewRendererOptions>; updateAttributes: (attrs: Record<string, any>) => void; selected: boolean }) => {
+const iconMap: Record<CalloutType, LucideIcon> = {
+  info: Info,
+  success: CheckCircle,
+  warning: AlertTriangle,
+  error: XCircle,
+};
+
+const typeStyles: Record<CalloutType, { container: string; icon: string; iconColor: string }> = {
+  info: {
+    container: "border-l-blue-500 bg-blue-50/50 dark:bg-blue-950/30",
+    icon: "text-blue-500",
+    iconColor: "#3b82f6",
+  },
+  success: {
+    container: "border-l-green-500 bg-green-50/50 dark:bg-green-950/30",
+    icon: "text-green-500",
+    iconColor: "#22c55e",
+  },
+  warning: {
+    container: "border-l-yellow-500 bg-yellow-50/50 dark:bg-yellow-950/30",
+    icon: "text-yellow-500",
+    iconColor: "#eab308",
+  },
+  error: {
+    container: "border-l-red-500 bg-red-50/50 dark:bg-red-950/30",
+    icon: "text-red-500",
+    iconColor: "#ef4444",
+  },
+};
+
+const CalloutComponent = ({ node, updateAttributes, selected, editor, getPos }: { node: Partial<ReactNodeViewRendererOptions>; updateAttributes: (attrs: Record<string, any>) => void; selected: boolean; editor: any; getPos: () => number }) => {
   const attrs = node?.attrs as Record<string, any> | undefined;
   const type: CalloutType = (attrs?.type as CalloutType) || "info";
-
-  const icons: Record<CalloutType, React.ReactNode> = {
-    info: <Info size={20} />,
-    success: <CheckCircle size={20} />,
-    warning: <AlertTriangle size={20} />,
-    error: <XCircle size={20} />,
-  };
-
-  const styles: Record<CalloutType, string> = {
-    info: "border-l-blue-500 bg-blue-50/50 dark:bg-blue-950/30",
-    success: "border-l-green-500 bg-green-50/50 dark:bg-green-950/30",
-    warning: "border-l-yellow-500 bg-yellow-50/50 dark:bg-yellow-950/30",
-    error: "border-l-red-500 bg-red-50/50 dark:bg-red-950/30",
-  };
-
-  const iconColors: Record<CalloutType, string> = {
-    info: "text-blue-500",
-    success: "text-green-500",
-    warning: "text-yellow-500",
-    error: "text-red-500",
-  };
+  const IconComponent = iconMap[type];
+  const styles = typeStyles[type];
 
   const handleTypeChange = (newType: CalloutType) => {
     updateAttributes({ type: newType });
@@ -53,18 +64,18 @@ const CalloutComponent = ({ node, updateAttributes, selected }: { node: Partial<
       <div
         data-callout=""
         data-type={type}
-        className={`border-l-4 p-4 rounded-r-lg ${styles[type]} ${selected ? "ring-2 ring-primary/30" : ""}`}
+        className={`border-l-4 p-4 rounded-r-lg ${styles.container} ${selected ? "ring-2 ring-primary/30" : ""}`}
       >
         <div className="flex items-start gap-3">
-          <div className={`flex-shrink-0 mt-0.5 ${iconColors[type]}`}>
-            {icons[type]}
+          <div className="flex-shrink-0 mt-1">
+            <IconComponent size={20} color={styles.iconColor} />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2 mb-2">
               <select
                 value={type}
                 onChange={(e) => handleTypeChange(e.target.value as CalloutType)}
-                className="bg-transparent border border-muted/50 rounded px-2 py-1 text-sm font-medium cursor-pointer text-foreground"
+                className="bg-transparent border border-muted/50 rounded px-2 py-1.5 text-sm font-medium cursor-pointer text-foreground"
               >
                 <option value="info">Info</option>
                 <option value="success">Success</option>
