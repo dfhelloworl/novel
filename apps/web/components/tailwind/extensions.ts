@@ -1,5 +1,6 @@
 import {
   AIHighlight,
+  Callout,
   CharacterCount,
   CodeBlockLowlight,
   Color,
@@ -17,6 +18,7 @@ import {
   TiptapImage,
   TiptapLink,
   TiptapUnderline,
+  Toggle,
   Twitter,
   UpdatedImage,
   UploadImagesPlugin,
@@ -146,6 +148,18 @@ const mathematics = Mathematics.configure({
   },
 });
 
+const callout = Callout.configure({
+  HTMLAttributes: {
+    class: cx("my-2"),
+  },
+});
+
+const toggle = Toggle.configure({
+  HTMLAttributes: {
+    class: cx("my-2"),
+  },
+});
+
 const characterCount = CharacterCount.configure();
 
 const markdownExtension = MarkdownExtension.configure({
@@ -168,6 +182,8 @@ export const defaultExtensions = [
   taskList,
   taskItem,
   horizontalRule,
+  callout,
+  toggle,
   aiHighlight,
   codeBlockLowlight,
   youtube,
