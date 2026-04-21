@@ -25,10 +25,19 @@ import Youtube from "@tiptap/extension-youtube";
 import GlobalDragHandle from "tiptap-extension-global-drag-handle";
 
 const PlaceholderExtension = Placeholder.configure({
-  placeholder: ({ node }) => {
+  placeholder: ({ node, editor, pos }) => {
     if (node.type.name === "heading") {
       return `Heading ${node.attrs.level}`;
     }
+
+    const $pos = editor.state.doc.resolve(pos);
+    for (let i = $pos.depth; i > 0; i--) {
+      const ancestor = $pos.node(i);
+      if (ancestor.type.name === "callout" || ancestor.type.name === "toggle") {
+        return "";
+      }
+    }
+
     return "Press '/' for commands";
   },
   includeChildren: true,

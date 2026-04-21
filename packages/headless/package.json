@@ -44,6 +44,7 @@
     "@types/node": "^22.10.6",
     "cmdk": "^1.0.4",
     "jotai": "^2.11.0",
+    "lucide-react": "^0.358.0",
     "react-markdown": "^9.0.3",
     "react-moveable": "^0.56.0",
     "react-tweet": "^3.2.1",
