@@ -1,13 +1,16 @@
 import {
   CheckSquare,
+  ChevronRight,
   Code,
   Heading1,
   Heading2,
   Heading3,
   ImageIcon,
+  Info,
   List,
   ListOrdered,
   MessageSquarePlus,
+  Minus,
   Text,
   TextQuote,
   Twitter,
@@ -96,6 +99,33 @@ export const suggestionItems = createSuggestionItems([
     icon: <TextQuote size={18} />,
     command: ({ editor, range }) =>
       editor.chain().focus().deleteRange(range).toggleNode("paragraph", "paragraph").toggleBlockquote().run(),
+  },
+  {
+    title: "Callout",
+    description: "Add a colorful callout block.",
+    searchTerms: ["callout", "alert", "info", "warning", "success", "error", "notice"],
+    icon: <Info size={18} />,
+    command: ({ editor, range }) => {
+      editor.chain().focus().deleteRange(range).setCallout().run();
+    },
+  },
+  {
+    title: "Toggle",
+    description: "Add a collapsible toggle block.",
+    searchTerms: ["toggle", "collapse", "expand", "details", "accordion"],
+    icon: <ChevronRight size={18} />,
+    command: ({ editor, range }) => {
+      editor.chain().focus().deleteRange(range).setToggle().run();
+    },
+  },
+  {
+    title: "Divider",
+    description: "Insert a horizontal divider.",
+    searchTerms: ["divider", "hr", "horizontal", "rule", "separator", "line"],
+    icon: <Minus size={18} />,
+    command: ({ editor, range }) => {
+      editor.chain().focus().deleteRange(range).setHorizontalRule().run();
+    },
   },
   {
     title: "Code",
