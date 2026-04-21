@@ -1,6 +1,6 @@
 import { Button } from "@/components/tailwind/ui/button";
 import { cn } from "@/lib/utils";
-import { BoldIcon, CodeIcon, ItalicIcon, StrikethroughIcon, UnderlineIcon } from "lucide-react";
+import { BoldIcon, CodeIcon, ItalicIcon, StrikethroughIcon, SuperscriptIcon, UnderlineIcon } from "lucide-react";
 import { EditorBubbleItem, useEditor } from "novel";
 import type { SelectorItem } from "./node-selector";
 
@@ -37,6 +37,12 @@ export const TextButtons = () => {
       isActive: (editor) => editor.isActive("code"),
       command: (editor) => editor.chain().focus().toggleCode().run(),
       icon: CodeIcon,
+    },
+    {
+      name: "footnote",
+      isActive: (editor) => editor.isActive("footnoteMark"),
+      command: (editor) => editor.chain().focus().addFootnote().run(),
+      icon: SuperscriptIcon,
     },
   ];
   return (

@@ -110,3 +110,13 @@ export {
   CharacterCount,
   GlobalDragHandle,
 };
+
+export * from "./footnote";
+export * from "./footnote-mark";
+export * from "./footnote-list";
+export * from "./footnote-item";
+
+export type { FootnoteOptions } from "./footnote";
+export type { FootnoteMarkOptions } from "./footnote-mark";
+export type { FootnoteListOptions } from "./footnote-list";
+export type { FootnoteItemOptions } from "./footnote-item";

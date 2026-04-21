@@ -48,6 +48,14 @@ export {
   createSuggestionItems,
   handleCommandNavigation,
   type SuggestionItem,
+  Footnote,
+  FootnoteMark,
+  FootnoteList,
+  FootnoteItem,
+  type FootnoteOptions,
+  type FootnoteMarkOptions,
+  type FootnoteListOptions,
+  type FootnoteItemOptions,
 } from "./extensions";
 
 // Plugins

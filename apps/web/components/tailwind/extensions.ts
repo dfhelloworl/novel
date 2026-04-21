@@ -5,6 +5,10 @@ import {
   CodeBlockLowlight,
   Color,
   CustomKeymap,
+  Footnote,
+  FootnoteItem,
+  FootnoteList,
+  FootnoteMark,
   GlobalDragHandle,
   HighlightExtension,
   HorizontalRule,
@@ -160,6 +164,28 @@ const toggle = Toggle.configure({
   },
 });
 
+const footnoteMark = FootnoteMark.configure({
+  HTMLAttributes: {
+    class: cx("footnote-mark"),
+  },
+});
+
+const footnoteList = FootnoteList.configure({
+  HTMLAttributes: {
+    class: cx("my-2"),
+  },
+});
+
+const footnoteItem = FootnoteItem.configure({
+  HTMLAttributes: {
+    class: cx("my-1"),
+  },
+});
+
+const footnote = Footnote.configure({
+  HTMLAttributes: {},
+});
+
 const characterCount = CharacterCount.configure();
 
 const markdownExtension = MarkdownExtension.configure({
@@ -197,4 +223,8 @@ export const defaultExtensions = [
   Color,
   CustomKeymap,
   GlobalDragHandle,
+  footnoteMark,
+  footnoteList,
+  footnoteItem,
+  footnote,
 ];
