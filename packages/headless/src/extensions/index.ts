@@ -30,11 +30,22 @@ const PlaceholderExtension = Placeholder.configure({
       return `Heading ${node.attrs.level}`;
     }
 
-    const $pos = editor.state.doc.resolve(pos);
-    for (let i = $pos.depth; i > 0; i--) {
-      const ancestor = $pos.node(i);
-      if (ancestor.type.name === "callout" || ancestor.type.name === "toggle") {
-        return "";
+    if (node.type.name === "callout" || node.type.name === "toggle") {
+      return "";
+    }
+
+    if (editor && typeof pos === "number") {
+      try {
+        const $pos = editor.state.doc.resolve(pos);
+
+        for (let i = $pos.depth; i > 0; i--) {
+          const ancestor = $pos.node(i);
+          if (ancestor.type.name === "callout" || ancestor.type.name === "toggle") {
+            return "";
+          }
+        }
+      } catch (e) {
+        // Ignore errors
       }
     }
 
